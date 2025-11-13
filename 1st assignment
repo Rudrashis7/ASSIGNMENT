@@ -1,0 +1,21 @@
+#code 1
+ad=0
+s=0
+m=0
+d=0
+a=int(input("Enter the 1st number you want:"))
+b=int(input("Enter the second number you want:"))
+ad=a+b
+s=a-b
+m=a*b
+d=a/b
+print("Addition",ad)
+print("Subtraction",s)
+print("Multiplication",m)
+print("Division",d)
+#code 2
+nn=""
+n=input("Enter your 1st name:")
+m=input("Enter your last name:")
+nn=n+" "+m
+print("Hello",nn,"Welcome to the python program")
