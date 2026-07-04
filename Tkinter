@@ -1,0 +1,95 @@
+import tkinter as tk
+import tkinter.font as tfont
+from tkinter import ttk
+#Tk
+window=tk.Tk()
+window.title("My Application")
+window.minsize(width=800,height=400)
+custom_font=tfont.Font(family="Times New Roman",size=18,slant="italic",weight="bold")
+
+label=ttk.Label(text="Hello! I am Rudrashis",font=custom_font,padding=30)
+label.pack()
+#label["text"]="Have a Nice Day"
+label.config(text="My New App")
+#label.config(font=("Courier New",25,"Underline"))
+def function_button():
+    #global counter
+    #counter+=1
+    input_text=user_input.get()
+    label.config(text=input_text)
+
+#TAKING USER INPUT USING ENTRY.....
+user_input=ttk.Entry(width=50)
+user_input.pack()
+#print(user_input.get())
+#BUTTONS....
+#counter=0
+input_text=user_input.get
+    #label.config(text=f"The Button got clicked!{counter} times!")
+button=ttk.Button(text="Click",command=function_button)
+button.pack()
+quit_button=ttk.Button(text="Quit",command=window.destroy)
+quit_button.pack(pady=10)
+sep=ttk.Separator(orient="horizontal")
+sep.pack(fill="x")
+text=tk.Text(height=10,width=50)
+text.pack(pady=10)
+text.focus()
+text.insert("1.0","Enter your comments:")#DEFAULT TEXT...
+def text_function():
+    text_data=text.get("1.0","end")
+    print(text_data)
+text_button=ttk.Button(text="Get Text",command=text_function)
+text_button.pack()
+text["state"]="disabled"
+def enable_text():
+    text["state"]="normal"
+enable_button=ttk.Button(text="Enable Text Box",command=enable_text)
+enable_button.pack()
+#check_option=tk.IntVar()#For string value use-check_option=tk.StringVar()
+check_option=tk.StringVar()
+def  check_option_task():
+    print(check_option.get())
+check_button=ttk.Checkbutton(text="Agree with the terms & conditions?",variable=check_option,command=check_option_task,onvalue="Yes",offvalue="No")
+check_button.pack()
+
+#Radio button...
+radio_value=tk.StringVar()
+def get_radio_value():
+    print(radio_value.get())
+option_1=ttk.Radiobutton(text="Male",variable=radio_value,value="Male",command=get_radio_value)
+option_2=ttk.Radiobutton(text="Female",variable=radio_value,value="Female",command=get_radio_value)
+option_1.pack()
+option_2.pack()
+
+#ComboBox...
+selected_country=tk.StringVar()
+countries=ttk.Combobox(textvariable=selected_country,values=("Australia","Canada","India","Usa","Uae"))
+countries["state"]="readonly"
+countries.pack()
+def display_country(event):
+    msg=f"The Selected country is {selected_country.get()}"
+    country_label=ttk.Label(text=msg)
+    country_label.pack()
+    #print(f"The Selected country is:{selected_country.get()}")
+countries.bind("<<ComboboxSelected>>",display_country)
+
+#LIST BOX.....
+food_items=("Pizza","Burger","Garlic Bread","Sandwich","Salad")
+fav_food=tk.StringVar(value=food_items)
+food_list=tk.Listbox(listvariable=fav_food,height=5,selectmode="extended")
+food_list.pack()
+def get_fav_food(event):
+    food_indices=food_list.curselection()
+    for i in food_indices:
+        print(food_list.get(i))
+food_list.bind("<<ListboxSelect>>",get_fav_food)
+
+#SPINBOX...
+counter=tk.IntVar(value=10)
+def get_spinbox_value():
+    print(f"The current spin box value is:{spin_box.get()}")
+spin_box=ttk.Spinbox(values=tuple(range(-10000,10000)),textvariable=counter,wrap=True,command=get_spinbox_value)
+spin_box.pack()
+print(f"The initial value is:{spin_box.get()}")
+window.mainloop()
